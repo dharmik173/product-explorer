@@ -3,6 +3,8 @@
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { Heart } from 'lucide-react';
+
+// local imports
 import { getProduct } from '@/lib/api';
 import { Product } from '@/types/product';
 import { useFavorites } from '@/hooks/useFavorites';
@@ -16,7 +18,7 @@ export default function ProductDetailsPage({ params }: { params: { id: string } 
 
   useEffect(() => {
     if (!params.id) return;
-    const fetchProduct = async () => {
+    const fetchProductDetails = async () => {
       try {
         setLoading(true);
         const data = await getProduct(params.id);
@@ -27,7 +29,7 @@ export default function ProductDetailsPage({ params }: { params: { id: string } 
         setLoading(false);
       }
     };
-    fetchProduct();
+    fetchProductDetails();
   }, [params.id]);
 
   if (loading) return <Spinner />;
